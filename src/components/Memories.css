@@ -393,3 +393,58 @@ body:has(.memory-world) #ambientSnow {
     transition: none;
   }
 }
+
+/* 點擊照片後，允許容器隨文字內容延伸 */
+.memory-frame.is-revealed {
+  height: auto;
+  min-height: max(260px, min(52dvh, 460px));
+  max-height: none;
+  overflow: hidden;
+}
+
+/* 讓文字內容決定照片框的高度 */
+.memory-frame.is-revealed .memory-text {
+  position: relative;
+  inset: auto;
+
+  width: 100%;
+  height: auto;
+  min-height: inherit;
+  max-height: none;
+
+  overflow: visible;
+  padding: 30px 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 文字排版 */
+.memory-text p {
+  font-size: 15px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 背景照片跟著容器延伸 */
+.memory-frame.is-revealed .memory-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+}
+
+/* 手機版 */
+@media (max-width: 480px) {
+  .memory-frame.is-revealed .memory-text {
+    padding: 28px 20px;
+  }
+
+  .memory-text p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
