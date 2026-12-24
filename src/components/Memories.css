@@ -1,0 +1,395 @@
+.memory-world {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 35%, #263b43ed, #07121af5 75%);
+  text-align: center;
+  padding: calc(18px + env(safe-area-inset-top)) 18px
+    calc(24px + env(safe-area-inset-bottom));
+  color: #f7e9cc;
+  animation: memory-enter 0.8s both;
+}
+.memory-inner {
+  max-width: 480px;
+  margin: auto;
+}
+.memory-back {
+  display: block;
+  margin: 0 auto 14px;
+  background: transparent;
+  color: #dfc797;
+  font-size: 9px;
+}
+.memory-inner h2 {
+  font: italic clamp(30px, 6vw, 48px) Georgia;
+  margin: 12px 0;
+}
+.memory-steps {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin: 16px auto 8px;
+}
+.memory-steps span {
+  width: 22px;
+  height: 2px;
+  background: #ffffff30;
+}
+.memory-steps span.active {
+  background: #e7c68a;
+  box-shadow: 0 0 8px #e7c68a55;
+}
+.memory-page {
+  animation: memory-enter 0.85s both;
+  margin: 18px auto 0;
+}
+.memory-frame {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 260px;
+  height: min(52vh, 460px);
+  height: min(52dvh, 460px);
+  padding: 0;
+  background: #101e28;
+  border: 1px solid #d5b77880;
+  border-radius: 5px;
+  box-shadow: 0 12px 45px #0006;
+  color: #fff3dc;
+  letter-spacing: normal;
+  text-align: center;
+}
+.memory-visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.9s ease,
+    transform 1.2s ease;
+  background: radial-gradient(ellipse, #6a7775, #233944);
+}
+.memory-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.memory-placeholder {
+  font: 42px Georgia;
+  color: #ead49d;
+}
+.memory-placeholder small {
+  display: block;
+  margin-top: 12px;
+}
+.memory-frame.is-revealed .memory-visual {
+  opacity: 0.16;
+  transform: scale(1.035);
+}
+.memory-text {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  animation: memory-text-in 1.1s both;
+  font-family: Georgia, "Noto Serif TC", serif;
+  overscroll-behavior: contain;
+}
+.memory-text h3 {
+  font: italic 26px Georgia;
+  margin: 8px 0 16px;
+  color: #f7dfaa;
+}
+.memory-text p {
+  font-size: 16px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  text-shadow: 0 1px 4px #000;
+}
+.memory-cursor {
+  color: #e8c67e;
+  animation: memory-blink 0.8s infinite;
+}
+.memory-hint {
+  font: 12px Georgia;
+  color: #d5c7ad;
+  margin: 16px 0;
+}
+.memory-next {
+  min-width: 140px;
+  transition: opacity 0.3s;
+}
+.memory-next:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+.memory-ending {
+  padding: 65px 0;
+  animation: memory-enter 1.2s both;
+}
+.memory-ending > div {
+  font-size: 60px;
+  color: #f0cf88;
+}
+.memory-ending h3 {
+  font: italic 34px Georgia;
+  color: #f0cf88;
+}
+.memory-ending p {
+  font-size: 14px;
+  margin: 25px 0;
+}
+.memory-world button:focus-visible {
+  outline: 2px solid #f4d58e;
+  outline-offset: 4px;
+}
+@keyframes memory-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes memory-text-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes memory-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-world,
+  .memory-page,
+  .memory-text,
+  .memory-ending,
+  .memory-cursor {
+    animation: none !important;
+  }
+  .memory-visual {
+    transition: none;
+  }
+}
+body:has(.memory-world) #ambientSnow {
+  z-index: 7;
+}
+
+.memory-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.memory-navigation button {
+  margin: 0;
+  padding: 8px 12px;
+  background: transparent;
+  color: #d6b77e;
+  border: 1px solid #b89b67;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.memory-navigation button:hover {
+  background: rgba(214, 183, 126, 0.12);
+  box-shadow: 0 0 12px rgba(214, 183, 126, 0.2);
+}
+
+@media (max-width: 480px) {
+  .memory-navigation button {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+}
+
+/* 回憶相簿的寬度 */
+.memory-inner.collection-wide {
+  max-width: 800px;
+}
+
+/* 自動適應任意數量的回憶 */
+.memory-steps span {
+  flex: 1;
+  min-width: 0;
+  max-width: 22px;
+}
+
+/* 單張照片 */
+.memory-photo-button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.memory-photo-button:disabled {
+  cursor: default;
+}
+
+.memory-text {
+  z-index: 1;
+}
+
+.memory-skip {
+  display: block;
+  margin: 12px auto;
+  background: transparent;
+  color: #d6b77e;
+  font-size: 10px;
+}
+
+/* 回憶收藏清單 */
+.memory-collection {
+  animation: memory-enter 0.8s ease both;
+}
+
+.collection-heading {
+  margin: 30px 0;
+}
+
+.collection-heading h3 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: normal;
+  color: #f0cf88;
+  margin-bottom: 12px;
+}
+
+.collection-heading p {
+  font-size: 13px;
+  color: #d2c3aa;
+}
+
+/* 自動排列照片 */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+}
+
+/* 拍立得照片 */
+.collection-card {
+  min-width: 0;
+  position: relative;
+  background: #f7eedc;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 9px 16px;
+  overflow: hidden;
+  color: #695039;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s ease;
+  animation: memory-enter 0.8s ease both;
+  animation-delay: var(--delay);
+}
+
+.collection-card:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+/* 縮圖 */
+.collection-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #263b43;
+
+  display: grid;
+  place-items: center;
+}
+
+.collection-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collection-info {
+  padding-top: 12px;
+}
+
+.collection-title {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.collection-date {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #987b56;
+}
+
+/* 結尾 */
+.collection-ending {
+  margin: 50px 0 20px;
+  color: #f0cf88;
+}
+
+.collection-ending h3 {
+  font-size: 32px;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.collection-ending p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #d2c3aa;
+}
+
+/* 手機版：一排兩張照片 */
+@media (max-width: 600px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .collection-title {
+    font-size: 13px;
+  }
+
+  .collection-card {
+    padding: 7px 7px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card,
+  .memory-collection {
+    animation: none;
+    transition: none;
+  }
+}

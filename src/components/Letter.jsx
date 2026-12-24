@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { letterConfig, recipient } from "../config.js";
-export default function Letter({ visible, onClose }) {
+export default function Letter({ visible, onClose, onMemories }) {
   const [phase, setPhase] = useState("sealed"),
     [lines, setLines] = useState([]),
     [done, setDone] = useState(false),
@@ -96,18 +96,19 @@ export default function Letter({ visible, onClose }) {
             </figure>
           )}
           {!done ? (
-            <button
-              id="skipTyping"
-              onClick={() => {
-                setLines(config.paragraphs);
-                setDone(true);
-              }}
-            >
-              SHOW FULL LETTER
-            </button>
+            // <button
+            //   id="skipTyping"
+            //   onClick={() => {
+            //     setLines(config.paragraphs);
+            //     setDone(true);
+            //   }}
+            // >
+            //   SHOW FULL LETTER
+            // </button>
+            <></>
           ) : (
-            <button id="finish" onClick={onClose}>
-              KEEP THIS LITTLE MOMENT
+            <button id="finish" onClick={onMemories}>
+              Our Little Memories ♡
             </button>
           )}
         </article>
